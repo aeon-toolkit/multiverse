@@ -1,0 +1,2 @@
+algorithm,dataset,split,resample,n_train,n_test,n_correct,accuracy,balacc,auroc,f1,logloss,sensitivity,specificity,fit_time_ms,predict_time_ms
+YihaoRoadImpact,AsphaltObstaclesCoordinates,TEST,0,390,391,343,0.8772378516624041,0.8796122685813071,0.9726311215187151,0.8772445444190184,0.39480663172344516,0.8772378516624041,0.8772378516624041,1164.450800017221,1080.020199995488

@@ -1,0 +1,121 @@
+{
+  "author": "Yihao WANG",
+  "algorithm": "YihaoRoadImpact",
+  "dataset": "AsphaltObstaclesCoordinates",
+  "split": "TEST",
+  "resample": 0,
+  "multiverse_version": "0.0.1",
+  "commit": "adc21c11e42c32ab981f7edb2b0d45e1a38f812a",
+  "commit_scope": "aeon-toolkit/multiverse main branch at evaluation. Model source is identified separately by SHA-256.",
+  "algorithm_type": "Dataset-specific road impact classification from three-axis acceleration. Two kernel ridge fits on transient, directional and spectral descriptors.",
+  "class_order": [
+    "raised_crosswalk",
+    "raised_markers",
+    "speed_bump",
+    "vertical_patch"
+  ],
+  "data": {
+    "description": "https://www.timeseriesclassification.com/description.php?Dataset=AsphaltObstaclesCoordinates",
+    "source": "https://www.timeseriesclassification.com/aeon-toolkit/AsphaltObstaclesCoordinates.zip",
+    "uncompressed_sha256": {
+      "AsphaltObstaclesCoordinatesEq_TRAIN.ts": "e95669418a4a9fe866ac94959893d2e90140dddc861e63de2c5a158f69f099a3",
+      "AsphaltObstaclesCoordinatesEq_TEST.ts": "177449a264585473263a0cbe42415bfe1d258061a35333a27393e3fd6b87f528"
+    },
+    "variant": "AsphaltObstaclesCoordinates_eq",
+    "notes": "Equal-length UEA files named AsphaltObstaclesCoordinatesEq, 3 axes and 298 samples per case. See Table 12 of arXiv:2603.20352. No independent checksum comparison with the Zenodo copy."
+  },
+  "timestamps_utc": {
+    "original_model_source": "2026-12-29T21:28:37Z",
+    "first_probabilities": "2026-12-29T21:28:43Z",
+    "validated_replay": "2026-12-29T21:29:05Z"
+  },
+  "software": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "tsml_eval_commit": "c3eeddb10224710d30cf511c24b3863881f39e7a",
+    "aeon_commit": "2b18f68a747c1488bef5ab0847822a1df870ef5a",
+    "notes": "Pinned source modules used for the writer, loader, validator, archive ingestion and per-dataset summary."
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 7 H 260",
+    "os": "Windows x86-64",
+    "gpu_used": false,
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "command": "python roadtest.py DATA_DIR RESULT_ROOT",
+  "verification_commands": [
+    "python roadcompare.py MULTIVERSE_CHECKOUT RESULT_ROOT",
+    "python roadreplay.py DATA_DIR RESULT_ROOT",
+    "python roadsource.py DATA_DIR RESULT_ROOT"
+  ],
+  "source_sha256": {
+    "impact.py": "312c829c58ffbca3b53ab41c20a96eb36e7587832a4149da957a3e0c6116b651",
+    "roadtest.py": "9109d42e7084d3c148c5deb9335c3e931c2d08f6ba2ce084e5403bf8adb8b7b7",
+    "roadcompare.py": "6249b5dfdfdcf759cd8b8afc9aa03bdc86c97148e6061c5fc19cc2184b978eb6",
+    "roadreplay.py": "f6100a2ae7ae54dc35774e637fb160cc7a1c1e09547cfc09609e275d1f817f7d",
+    "roadsource.py": "2a696ffcf6e052ff0e389cc037813d50ab33b7ef4cb1ffb199c912639f66eb4b"
+  },
+  "probabilities_sha256": "1782a634140a7bc605d393e3aef45e4145769628629e906717a6a87f8575b70b",
+  "raw_tsml_sha256": "46eda474d14d97cb8f610f4431eff7144831c6d1cd2aa57175b756e35cf2d599",
+  "metrics_source": "tsml_eval.evaluation.storage.load_classifier_results via multiverse.experiments.ingest",
+  "selection": "Feature and model search on supplied training cases only. Final comparisons used stratified five-fold validation repeated with three seeds. No test-based retuning.",
+  "parameters": {
+    "feature_groups": [
+      "apcsuw",
+      "acspug"
+    ],
+    "filter_seed": 471,
+    "filters_per_scale": 112,
+    "kernel_gamma": 0.4,
+    "ridge": 0.005,
+    "probability_scale": 5,
+    "training_cv_seeds": [
+      2029,
+      89,
+      640
+    ]
+  },
+  "diagnostics": {
+    "whole_record": {
+      "duplicates_train": 0,
+      "duplicates_test": 0,
+      "common_distinct": 0
+    },
+    "single_channel": {
+      "duplicates_train": 0,
+      "duplicates_test": 0,
+      "common_distinct": 0
+    },
+    "prediction_checks": {
+      "replay_masked": {
+        "max_probability_change": 0.0,
+        "changed_classes": 0
+      },
+      "shuffled_masked": {
+        "max_probability_change": 2.3592239273284576e-16,
+        "changed_classes": 0
+      },
+      "irregular_batches": {
+        "max_probability_change": 9.992007221626409e-16,
+        "changed_classes": 0
+      }
+    },
+    "original_versus_equal_length": {
+      "TRAIN": {
+        "matching_labels": 390,
+        "max_reconstruction_error": 4.99996993738594e-07
+      },
+      "TEST": {
+        "matching_labels": 391,
+        "max_reconstruction_error": 4.999990514953367e-07
+      }
+    }
+  },
+  "scope": "One default split for the equal-length variant. No aggregate leaderboard, new-city or new-device claim."
+}
