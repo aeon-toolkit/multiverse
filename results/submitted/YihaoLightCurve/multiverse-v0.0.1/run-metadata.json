@@ -1,0 +1,117 @@
+{
+  "author": "Yihao WANG",
+  "algorithm": "YihaoLightCurve",
+  "dataset": "LSST",
+  "split": "TEST",
+  "resample": 0,
+  "multiverse_version": "0.0.1",
+  "commit": "adc21c11e42c32ab981f7edb2b0d45e1a38f812a",
+  "commit_scope": "aeon-toolkit/multiverse main branch at evaluation. Model source is identified separately by SHA-256.",
+  "algorithm_type": "Dataset-specific photometric features, random forests and gradient-boosted decision trees.",
+  "class_order": [
+    "15",
+    "16",
+    "42",
+    "52",
+    "53",
+    "6",
+    "62",
+    "64",
+    "65",
+    "67",
+    "88",
+    "90",
+    "92",
+    "95"
+  ],
+  "data": {
+    "description": "https://www.timeseriesclassification.com/description.php?Dataset=LSST",
+    "source": "https://www.timeseriesclassification.com/aeon-toolkit/LSST.zip",
+    "uncompressed_sha256": {
+      "LSST_TRAIN.ts": "34cd6eedbf0d555d737a052b1836d0247a699e254dafc8d2d87522301d6cd7fd",
+      "LSST_TEST.ts": "cfbd8e01f6229dbaf0b9bbdd8bd2d263c24089ce40688566defac3638eeb4894"
+    },
+    "notes": "UEA snapshot of simulated PLAsTiCC light curves. No external metadata, re-splitting or imputation. No independent comparison with the Zenodo copy."
+  },
+  "timestamps_utc": {
+    "original_model_source": "2026-12-29T21:18:13Z",
+    "first_probabilities": "2026-12-29T21:18:45Z",
+    "validated_replay": "2026-12-29T21:20:48Z"
+  },
+  "software": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "tsml_eval_commit": "c3eeddb10224710d30cf511c24b3863881f39e7a",
+    "aeon_commit": "2b18f68a747c1488bef5ab0847822a1df870ef5a",
+    "notes": "Pinned source modules used for the writer, loader, validator, archive ingestion and per-dataset summary.",
+    "lightgbm": "4.7.0"
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 7 H 260",
+    "os": "Windows x86-64",
+    "gpu_used": false,
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "command": "python skytest.py DATA_DIR RESULT_ROOT",
+  "verification_commands": [
+    "python skycompare.py MULTIVERSE_CHECKOUT RESULT_ROOT",
+    "python replay.py DATA_DIR RESULT_ROOT"
+  ],
+  "source_sha256": {
+    "stars.py": "82ab2f359b212900c1019efad9e6cedf9860208d8f616675eb6454f58c9cfe29",
+    "skytest.py": "1a904e9d214936cfc4efa3a77cbf2d51f6934c197b350880101a37b4d3958a2a",
+    "skycompare.py": "ff5a35172184e43cdc6d5fa10e84f1d60e0aae8693a510953e6fcfe153055005",
+    "replay.py": "42c66afc796375a74a01aeba047be12f91a9b21673806e9736271e2541385215"
+  },
+  "probabilities_sha256": "dd11ea981c7e208b9d010425446fdf7c5f3e1cc7ddcc3cc2a62b3a7fa5eabd98",
+  "raw_tsml_sha256": "2958b9cc05dd5624ad95ab4210ccf3d2cd1c449def2d881e9cd34317726b6b40",
+  "metrics_source": "tsml_eval.evaluation.storage.load_classifier_results via multiverse.experiments.ingest",
+  "selection": "Stratified four-fold validation restricted to the supplied training split. Frozen before any test predictions.",
+  "parameters": {
+    "feature_groups": [
+      "bstfcp",
+      "bst",
+      "bscp"
+    ],
+    "forest_trees": 130,
+    "gradient_boosting_rounds": 100,
+    "seed": 39,
+    "forest_to_boost_probability_weights": [
+      1,
+      2
+    ]
+  },
+  "diagnostics": {
+    "whole_record": {
+      "duplicates_train": 0,
+      "duplicates_test": 0,
+      "common_distinct": 0
+    },
+    "single_channel": {
+      "duplicates_train": 0,
+      "duplicates_test": 2,
+      "common_distinct": 0
+    },
+    "prediction_checks": {
+      "replay_masked": {
+        "max_probability_change": 0.0,
+        "changed_classes": 0
+      },
+      "shuffled_masked": {
+        "max_probability_change": 0.0,
+        "changed_classes": 0
+      },
+      "irregular_batches": {
+        "max_probability_change": 0.0,
+        "changed_classes": 0
+      }
+    }
+  },
+  "scope": "One dataset and one default split only. No aggregate archive or original PLAsTiCC competition claim."
+}

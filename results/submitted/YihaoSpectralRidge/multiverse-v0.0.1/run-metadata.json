@@ -1,0 +1,118 @@
+{
+  "author": "Yihao WANG",
+  "algorithm": "YihaoSpectralRidge",
+  "dataset": "EthanolConcentration",
+  "split": "TEST",
+  "resample": 0,
+  "multiverse_version": "0.0.1",
+  "commit": "adc21c11e42c32ab981f7edb2b0d45e1a38f812a",
+  "commit_scope": "aeon-toolkit/multiverse main branch at evaluation. Model source is identified separately by SHA-256.",
+  "algorithm_type": "Dataset-specific spectral ridge regression with an ordered target, discretised to the four training classes.",
+  "class_order": [
+    "E35",
+    "E38",
+    "E40",
+    "E45"
+  ],
+  "target_levels": [
+    35,
+    38,
+    40,
+    45
+  ],
+  "data": {
+    "description": "https://www.timeseriesclassification.com/description.php?Dataset=EthanolConcentration",
+    "source": "https://www.timeseriesclassification.com/aeon-toolkit/EthanolConcentration.zip",
+    "uncompressed_sha256": {
+      "EthanolConcentration_TRAIN.ts": "3255f7f6c2e0f3f6b4dbb53fee55460baf60c634de54088d6f69660f0b360ba8",
+      "EthanolConcentration_TEST.ts": "66a1ed323a73366b7544b3f980c1a33722beaaabecb87a6a060755ea08a96913"
+    },
+    "notes": "Original UEA archive .ts files. No re-splitting or imputation. A separate comparison with the Zenodo copy was unavailable."
+  },
+  "timestamps_utc": {
+    "original_model_source": "2026-12-29T20:53:17Z",
+    "first_probabilities": "2026-12-29T20:53:59Z",
+    "validated_replay": "2026-12-29T21:03:18Z"
+  },
+  "software": {
+    "python": "3.14.6",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "tsml_eval_commit": "c3eeddb10224710d30cf511c24b3863881f39e7a",
+    "aeon_commit": "2b18f68a747c1488bef5ab0847822a1df870ef5a",
+    "notes": "Pinned source modules used for the writer, loader, validator, archive ingestion and per-dataset summary."
+  },
+  "hardware": {
+    "cpu": "AMD Ryzen 7 H 260",
+    "os": "Windows x86-64",
+    "gpu_used": false,
+    "environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1"
+    }
+  },
+  "command": "python tsrun.py DATA_DIR RESULT_ROOT",
+  "verification_commands": [
+    "python compare.py MULTIVERSE_CHECKOUT RESULT_ROOT",
+    "python diagnostics.py DATA_DIR SEPARATED_BOTTLES_DIR RESULT_ROOT"
+  ],
+  "source_sha256": {
+    "spectral.py": "e90a3daca36d3f69772f06504ab17140257e59e40e80a8e034e1831bf0f1aecc",
+    "tsrun.py": "607e66eb6e48a925fbd4decfa745ee272123555ad3514d43ea07e974b3c31659",
+    "compare.py": "fec902e0680dec521406af8d82a26931c198c22a6856b4248acbc0fd4aec99eb",
+    "diagnostics.py": "6f139d8968f0b7bbe548fede74f830e4bfa30930a2e9b23b3c0306ecb1d9d752"
+  },
+  "probabilities_sha256": "75681d41a2fd60cf7950d7194e33d5e31cd2de1958a8758a0d1bb2cc5fa08ee7",
+  "raw_tsml_sha256": "cc2342bb400141e70b38f2b0f427c1381cb5815347e355a8dd3e410004c7c2b0",
+  "metrics_source": "tsml_eval.evaluation.storage.load_classifier_results via multiverse.experiments.ingest",
+  "selection": "Train-only five-fold feature search. The model was frozen before applying it to the archive test cases. No test-driven changes.",
+  "parameters": {
+    "ridge_trace_multipliers": [
+      0.001,
+      1e-06,
+      0.001,
+      1e-05,
+      1e-06
+    ],
+    "windows_half_open": [
+      [
+        1320,
+        1680
+      ],
+      [
+        1170,
+        1710
+      ],
+      [
+        1170,
+        1710
+      ],
+      [
+        1170,
+        1710
+      ],
+      [
+        1170,
+        1710
+      ]
+    ],
+    "aggregator": "mean of middle three estimates",
+    "probability_scale": "0.55 plus within-case median absolute deviation from the trimmed estimate"
+  },
+  "diagnostics": {
+    "shared_bottles": 44,
+    "shared_bottle_class_pairs": 117,
+    "duplicate_cases": 0,
+    "duplicate_individual_spectra": 0,
+    "prediction_changes_in_each_invariance_test": 0,
+    "post_hoc_leave_one_bottle_out": {
+      "correct": 509,
+      "total": 524,
+      "included_in_metrics": false,
+      "notes": "Fixed configuration, cross-fitted by bottle after the main experiment. Selection was not nested."
+    }
+  },
+  "scope": "One dataset and one default split only. No aggregate leaderboard claim."
+}
